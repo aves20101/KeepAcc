@@ -1,0 +1,10 @@
+{
+  "projectId": "coffeekeep-ai",
+  "appId": "1:607030186170:web:bc9a32c1cc0c31e17ef283",
+  "apiKey": "AIzaSyAcrmWDuFz7GxjphAn3bK3zCEl0a36shJ8",
+  "authDomain": "coffeekeep-ai.firebaseapp.com",
+  "firestoreDatabaseId": "ai-studio-dd35d724-3a65-48c1-9a82-be4abc6f7082",
+  "storageBucket": "coffeekeep-ai.firebasestorage.app",
+  "messagingSenderId": "607030186170",
+  "measurementId": ""
+}

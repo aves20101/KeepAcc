@@ -1,0 +1,60 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User settings and budget profile",
+      "type": "object",
+      "properties": {
+        "income": { "type": "number" },
+        "ratios": {
+          "type": "object",
+          "properties": {
+            "Needs": { "type": "number" },
+            "Savings": { "type": "number" },
+            "Wants": { "type": "number" }
+          }
+        },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["income", "ratios"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Customized spending category",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "iconName": { "type": "string" },
+        "color": { "type": "string" },
+        "parentBucket": { "enum": ["Needs", "Savings", "Wants"] }
+      },
+      "required": ["name", "iconName", "color", "parentBucket"]
+    },
+    "Expense": {
+      "title": "Expense",
+      "description": "Individual spending transaction",
+      "type": "object",
+      "properties": {
+        "amount": { "type": "number" },
+        "categoryId": { "type": "string" },
+        "description": { "type": "string" },
+        "date": { "type": "string", "format": "date-time" }
+      },
+      "required": ["amount", "categoryId", "description", "date"]
+    }
+  },
+  "firestore": {
+    "/wallets/{walletId}": {
+      "schema": "User",
+      "description": "Shared wallet settings and budget profile"
+    },
+    "/wallets/{walletId}/categories/{categoryId}": {
+      "schema": "Category",
+      "description": "Shared custom categories"
+    },
+    "/wallets/{walletId}/expenses/{expenseId}": {
+      "schema": "Expense",
+      "description": "Shared transaction records"
+    }
+  }
+}
